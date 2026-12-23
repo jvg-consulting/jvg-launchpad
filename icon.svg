@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2F4486"/><stop offset=".55" stop-color="#1E2A4A"/><stop offset="1" stop-color="#121A30"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.74" cy="0.24" r="0.55">
+      <stop offset="0" stop-color="#F2A03D" stop-opacity=".55"/><stop offset=".45" stop-color="#D9822B" stop-opacity=".18"/><stop offset="1" stop-color="#D9822B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9D3EE"/>
+    </linearGradient>
+    <linearGradient id="arc" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#E07A1F"/><stop offset=".6" stop-color="#F5A742"/><stop offset="1" stop-color="#FFD780"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".16"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+    <clipPath id="sq"><rect width="512" height="512" rx="116"/></clipPath>
+  </defs>
+  <g id="tile" clip-path="url(#sq)">
+    <rect width="512" height="512" fill="url(#bg)"/>
+    <rect width="512" height="512" fill="url(#glow)"/>
+    <rect width="512" height="256" fill="url(#shine)"/>
+  </g>
+  <g id="art">
+    <!-- growth steps -->
+    <rect x="112" y="318" width="66" height="94" rx="14" fill="url(#bar)" opacity=".78"/>
+    <rect x="196" y="262" width="66" height="150" rx="14" fill="url(#bar)" opacity=".9"/>
+    <rect x="280" y="206" width="66" height="206" rx="14" fill="url(#bar)"/>
+    <!-- launch arc: glow then stroke -->
+    <path d="M96 286 C 176 270, 262 218, 340 128" fill="none" stroke="#F5A742" stroke-width="40" stroke-linecap="round" opacity=".45" filter="url(#soft)"/>
+    <path d="M96 286 C 176 270, 262 218, 340 128" fill="none" stroke="url(#arc)" stroke-width="28" stroke-linecap="round"/>
+    <path d="M396 74 L 384 178 L 350 146 L 314 120 Z" fill="#FFD780" stroke="#FFD780" stroke-width="10" stroke-linejoin="round"/>
+    <!-- sparkles -->
+    <path d="M150 108 Q 155 140 186 146 Q 155 152 150 184 Q 145 152 114 146 Q 145 140 150 108 Z" fill="#FFE6B0"/>
+    <path d="M412 262 Q 415 280 432 283 Q 415 286 412 304 Q 409 286 392 283 Q 409 280 412 262 Z" fill="#FFFFFF" opacity=".85"/>
+  </g>
+</svg>

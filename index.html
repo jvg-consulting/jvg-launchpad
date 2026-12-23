@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JVG LaunchPad – Internship Portal</title>
+<meta name="description" content="Install JVG LaunchPad, the internship app of JVG Management Consulting: attendance, daily learning log and mentor feedback in one place.">
+<meta name="theme-color" content="#1E2A4A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="JVG LaunchPad">
+<meta property="og:title" content="JVG LaunchPad – Internship Portal">
+<meta property="og:description" content="Install the JVG internship app: attendance, daily learning log and mentor feedback.">
+<meta property="og:image" content="icons/icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,700&display=swap">
+<script src="config.js"></script>
+<style>
+:root{--navy:#1E2A4A;--navy-2:#2E3D6B;--deep:#121A30;--saffron:#D9822B;--gold:#F5A742;--ink:#1C2333;--muted:#5E6679;--line:#DDE1EA;
+  --sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--serif:"Source Serif 4",Georgia,serif}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--deep) radial-gradient(120% 70% at 85% 0%,#3A4F94 0%,var(--navy) 45%,var(--deep) 100%) no-repeat}
+html,body{margin:0;height:100%}
+body{font:16px/1.5 var(--sans);color:#fff;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+a{color:inherit}
+
+/* ---------- install page ---------- */
+.page{min-height:100%;background:radial-gradient(120% 70% at 85% 0%,#3A4F94 0%,var(--navy) 45%,var(--deep) 100%);display:grid;place-items:center;padding:calc(24px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom))}
+.sheet{width:min(440px,100%);text-align:center;animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.icon{width:132px;height:132px;border-radius:30px;box-shadow:0 18px 48px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08);animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-7px)}}
+.org{margin:22px 0 4px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:#F6C27F;font-weight:700}
+h1{font:700 clamp(34px,9vw,44px)/1.05 var(--serif);margin:0}
+.tag{margin:10px auto 0;color:#C9D2EC;font-size:17px;max-width:30ch}
+.card{margin-top:26px;background:#fff;color:var(--ink);border-radius:20px;padding:22px 20px 20px;text-align:left;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.feat{display:grid;gap:12px;margin:0 0 20px;padding:0;list-style:none}
+.feat li{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:center;font-size:15px;color:var(--muted)}
+.feat b{display:block;color:var(--ink);font-size:16px}
+.feat i{width:38px;height:38px;border-radius:11px;background:#FBEBD9;display:grid;place-items:center;font-style:normal;font-size:19px}
+.btn{display:flex;width:100%;align-items:center;justify-content:center;gap:10px;border:0;border-radius:14px;padding:16px 20px;font:700 18px var(--sans);cursor:pointer;
+  color:#fff;background:linear-gradient(135deg,#E8892A,#F5A742);box-shadow:0 10px 24px rgba(217,130,43,.4);text-decoration:none}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible,.alt:focus-visible{outline:3px solid #9DB0E6;outline-offset:2px}
+.btn svg{width:22px;height:22px}
+.btn.navy{background:var(--navy);box-shadow:none}
+.alt{display:block;margin:14px auto 0;background:none;border:0;color:var(--muted);font:600 15px var(--sans);text-decoration:underline;cursor:pointer}
+.note{font-size:13.5px;color:var(--muted);text-align:center;margin:12px 0 0}
+.steps{margin:16px 0 0;padding:14px 16px;border-radius:12px;background:#F2F4F9;font-size:15px;color:var(--ink)}
+.steps ol{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
+.steps .k{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 6px;border-radius:6px;background:#fff;border:1px solid var(--line);font-weight:700;vertical-align:-5px}
+.done{text-align:center}
+.done .tick{width:64px;height:64px;border-radius:50%;margin:4px auto 10px;background:#E3F3E9;color:#1F7A45;display:grid;place-items:center;font-size:34px;font-weight:700}
+.done h2{font:700 24px var(--serif);color:var(--navy);margin:0 0 6px}
+.foot{margin-top:22px;font-size:12.5px;color:#9EA9C9}
+.warn{background:#FFF3DA;color:#8A5300;border-radius:12px;padding:12px 14px;font-size:14.5px;margin-bottom:14px}
+
+/* ---------- installed app ---------- */
+.app{position:fixed;inset:0;background:var(--navy)}
+.app iframe{position:absolute;left:0;right:0;bottom:0;top:env(safe-area-inset-top);width:100%;height:calc(100% - env(safe-area-inset-top));border:0;background:#F5F6F9}
+.splash{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:inherit;z-index:2;transition:opacity .35s}
+.splash.fade{opacity:0;pointer-events:none}
+.splash img{width:104px;height:104px;border-radius:24px;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.splash h2{font:700 26px var(--serif);margin:18px 0 4px}
+.splash p{margin:0;color:#C9D2EC}
+.dots{display:flex;gap:7px;justify-content:center;margin-top:18px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--gold);animation:dot 1s infinite ease-in-out}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,80%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
+.slow{margin-top:20px;display:grid;gap:10px;justify-items:center}
+.slow .btn{width:auto;padding:12px 18px;font-size:16px}
+.slow a{color:#C9D2EC;font-weight:600}
+@media (prefers-reduced-motion:reduce){.icon,.sheet,.dots i{animation:none}}
+</style>
+</head>
+<body>
+
+<!-- =============== INSTALL PAGE (opened as a link in a browser) =============== -->
+<div class="page" id="installPage" hidden>
+  <div class="sheet">
+    <img class="icon" src="icons/icon-512.png" alt="JVG LaunchPad app icon">
+    <div class="org">JVG Management Consulting</div>
+    <h1>JVG LaunchPad</h1>
+    <p class="tag">Your internship in one app: attendance, daily learning log and mentor feedback.</p>
+
+    <div class="card" id="installCard">
+      <div class="warn" id="setupWarn" hidden><b>Setup needed:</b> the portal link has not been added to <code>config.js</code> yet.</div>
+      <div class="warn" id="inAppWarn" hidden>This page opened inside another app, which can't install apps. Tap <b>⋮</b> or <b>…</b> at the top and choose <b>Open in Chrome</b> (or <b>Open in Safari</b> on iPhone).</div>
+      <ul class="feat">
+        <li><i>📍</i><div><b>Attendance in one tap</b>Check in each morning with your location.</div></li>
+        <li><i>📝</i><div><b>Daily learning log</b>Write what you did, learnt and will apply.</div></li>
+        <li><i>⭐</i><div><b>Mentor feedback</b>See your ratings and progress every day.</div></li>
+      </ul>
+      <button class="btn" id="installBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+        <span id="installLabel">Download the app</span>
+      </button>
+      <div id="howTo"></div>
+      <p class="note" id="sizeNote">Free · under 1 MB · works on Android, iPhone and computers</p>
+      <button class="alt" id="browserBtn" type="button">Continue in the browser instead</button>
+    </div>
+
+    <div class="card done" id="doneCard" hidden>
+      <div class="tick">✓</div>
+      <h2>JVG LaunchPad is installed</h2>
+      <p style="color:var(--muted);margin:0 0 16px">Open it any time from your home screen or app list – look for the orange arrow icon.</p>
+      <button class="btn navy" id="openHere" type="button">Open the portal now</button>
+    </div>
+    <div class="foot">© JVG Management Consulting Pvt. Ltd. · Secunderabad</div>
+  </div>
+</div>
+
+<!-- =============== THE APP (opened from the home-screen icon) =============== -->
+<div class="app" id="appShell" hidden>
+  <div class="splash" id="splash">
+    <div>
+      <img src="icons/icon-512.png" alt="">
+      <h2>JVG LaunchPad</h2>
+      <p id="splashMsg">Opening your internship portal…</p>
+      <div class="dots" id="dots"><i></i><i></i><i></i></div>
+      <div class="slow" id="slow" hidden>
+        <button class="btn" id="retry" type="button">Try again</button>
+        <a href="#" id="openBrowser">Open in the browser instead</a>
+      </div>
+    </div>
+  </div>
+  <iframe id="portal" title="JVG Internship Portal" allow="geolocation; clipboard-write" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var BASE = String(window.JVG_PORTAL_URL || '').trim();
+  var configured = /^https:\/\/script\.google(usercontent)?\.com\//.test(BASE);
+  function portalUrl(inApp) { return inApp ? BASE + (BASE.indexOf('?') >= 0 ? '&' : '?') + 'app=1' : BASE; }
+
+  var ua = navigator.userAgent;
+  var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/.test(ua);
+  var isSamsung = /SamsungBrowser/.test(ua);
+  var isFirefox = /Firefox|FxiOS/.test(ua);
+  var inAppBrowser = /FBAN|FBAV|Instagram|Line\/|LinkedInApp|Snapchat|; wv\)/.test(ua);
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: minimal-ui)').matches ||
+                   window.navigator.standalone === true || /[?&]source=app/.test(location.search);
+
+  if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+
+  /* ---------------- installed app: show the portal full screen ---------------- */
+  if (standalone) {
+    $('appShell').hidden = false;
+    var frame = $('portal'), slowTimer;
+    var start = function () {
+      $('slow').hidden = true; $('dots').hidden = false;
+      if (!configured) { $('splashMsg').textContent = 'The portal link is not set up yet. Please contact JVG.'; $('dots').hidden = true; return; }
+      if (!navigator.onLine) { $('splashMsg').textContent = 'You are offline. Connect to the internet to open the portal.'; $('dots').hidden = true; $('slow').hidden = false; return; }
+      $('splashMsg').textContent = 'Opening your internship portal…';
+      $('splash').classList.remove('fade');
+      clearTimeout(slowTimer);
+      slowTimer = setTimeout(function () { $('splashMsg').textContent = 'This is taking longer than usual.'; $('slow').hidden = false; }, 20000);
+      frame.src = portalUrl(true);
+    };
+    frame.addEventListener('load', function () {
+      if (!frame.src) return;
+      clearTimeout(slowTimer);
+      setTimeout(function () { $('splash').classList.add('fade'); }, 400);
+    });
+    $('retry').onclick = start;
+    $('openBrowser').onclick = function (e) { e.preventDefault(); window.open(portalUrl(false), '_blank'); };
+    window.addEventListener('online', function () { if (!frame.src || !$('splash').classList.contains('fade')) start(); });
+    start();
+    return;
+  }
+
+  /* ---------------- opened as a link: ask to install ---------------- */
+  $('installPage').hidden = false;
+  if (!configured) $('setupWarn').hidden = false;
+  if (inAppBrowser) $('inAppWarn').hidden = false;
+
+  var deferred = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); deferred = e;
+    $('installLabel').textContent = 'Install JVG LaunchPad'; $('howTo').innerHTML = '';
+  });
+  window.addEventListener('appinstalled', function () { deferred = null; showDone(); });
+
+  function showDone() { $('installCard').hidden = true; $('doneCard').hidden = false; }
+  function steps(title, items) {
+    $('howTo').innerHTML = '<div class="steps"><b>' + title + '</b><ol>' + items.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol></div>';
+    $('howTo').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  var shareIcon = '<span class="k" aria-label="Share"><svg width="14" height="16" viewBox="0 0 14 18" fill="none" stroke="#2E7CF6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1v11M3.5 4.5L7 1l3.5 3.5"/><path d="M4 8H2v9h10V8h-2"/></svg></span>';
+
+  function manualSteps() {
+    if (isIOS) return steps('Add JVG LaunchPad to your iPhone in 3 taps', [
+      'Tap the Share button ' + shareIcon + ' at the bottom (or top) of Safari.',
+      'Scroll down and tap <b>Add to Home Screen</b>.',
+      'Tap <b>Add</b>. The JVG LaunchPad icon appears on your home screen.']);
+    if (isSamsung) return steps('Install on Samsung Internet', [
+      'Tap the menu <span class="k">≡</span> at the bottom right.', 'Tap <b>Add page to</b> → <b>Home screen</b>.', 'Tap <b>Add</b>.']);
+    if (isFirefox) return steps('Your browser can\'t install apps', [
+      'Copy this page\'s link.', 'Open it in <b>Chrome</b> or <b>Edge</b>.', 'Tap <b>Install JVG LaunchPad</b>.']);
+    if (isAndroid) return steps('Install on Android', [
+      'Tap the menu <span class="k">⋮</span> at the top right of Chrome.', 'Tap <b>Install app</b> (or <b>Add to Home screen</b> → <b>Install</b>).', 'Tap <b>Install</b> to confirm.']);
+    return steps('Install on your computer', [
+      'In Chrome or Edge, click the install icon <span class="k">⊕</span> at the right end of the address bar.',
+      'Or open the menu <span class="k">⋮</span> → <b>Cast, save and share</b> → <b>Install page as app</b> (Edge: <b>Apps</b> → <b>Install this site as an app</b>).',
+      'Click <b>Install</b>. JVG LaunchPad opens in its own window and appears in your Start menu.']);
+  }
+
+  $('installBtn').onclick = async function () {
+    if (deferred) {
+      deferred.prompt();
+      try { var choice = await deferred.userChoice; if (choice && choice.outcome === 'accepted') showDone(); } catch (e) {}
+      deferred = null; return;
+    }
+    manualSteps();
+  };
+  var goPortal = function () { if (configured) location.href = portalUrl(false); };
+  $('browserBtn').onclick = goPortal; $('openHere').onclick = goPortal;
+
+  /* iPhone users never get an automatic prompt, so show the steps straight away */
+  if (isIOS && !inAppBrowser) { $('installLabel').textContent = 'Add to Home Screen'; setTimeout(manualSteps, 900); }
+})();
+</script>
+</body>
+</html>

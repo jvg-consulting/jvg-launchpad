@@ -1,0 +1,20 @@
+JVG LaunchPad – the installable app for the JVG Internship Portal
+=================================================================
+
+1. Open config.js in Notepad. Replace PASTE_YOUR_PORTAL_LINK_HERE with your portal link
+   (the one ending in /exec). Keep the quotes. Save.
+
+2. Put this whole folder online (it must be an https:// address). Easiest, free:
+   go to https://app.netlify.com/drop, sign up, and drag this folder onto the page.
+   Rename the site to something like jvg-launchpad (Site settings -> Change site name),
+   so your link becomes https://jvg-launchpad.netlify.app
+   (GitHub Pages, Cloudflare Pages or a folder on your own website also work.)
+
+3. In the portal's Apps Script, paste that link into APP_INSTALL_URL at the top of Code.gs,
+   save, and deploy a new version (Deploy -> Manage deployments -> Edit -> New version -> Deploy).
+
+4. Share the app link with interns. When they open it they are asked to install the app.
+
+Files: index.html (install page + app), manifest.webmanifest (app name and icons),
+sw.js (makes it installable), icons/ (the app icon in every size), config.js (your link).
+To change the app later, edit and re-upload the folder; installed apps update by themselves.

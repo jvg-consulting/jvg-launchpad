@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "JVG LaunchPad – Internship Portal",
+  "short_name": "JVG LaunchPad",
+  "description": "Your JVG internship in one app: mark attendance, write your daily learning log, and see your mentor's feedback.",
+  "start_url": "./?source=app",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#1E2A4A",
+  "theme_color": "#1E2A4A",
+  "lang": "en-IN",
+  "categories": ["education", "productivity", "business"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

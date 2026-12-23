@@ -164,27 +164,22 @@ h1{font:700 clamp(34px,9vw,44px)/1.05 var(--serif);margin:0}
 
   /* ---------------- installed app: show the portal full screen ---------------- */
   if (standalone) {
-    $('appShell').hidden = false;
-    var frame = $('portal'), slowTimer;
-    var start = function () {
+    // Google blocks Apps Script pages shown inside another site ("Sorry, unable to open the file"),
+    // so the app opens the portal directly, in the same app window.
+    $('appShell').hidden = false; $('portal').remove();
+    var go = function () {
       $('slow').hidden = true; $('dots').hidden = false;
       if (!configured) { $('splashMsg').textContent = 'The portal link is not set up yet. Please contact JVG.'; $('dots').hidden = true; return; }
       if (!navigator.onLine) { $('splashMsg').textContent = 'You are offline. Connect to the internet to open the portal.'; $('dots').hidden = true; $('slow').hidden = false; return; }
       $('splashMsg').textContent = 'Opening your internship portal…';
-      $('splash').classList.remove('fade');
-      clearTimeout(slowTimer);
-      slowTimer = setTimeout(function () { $('splashMsg').textContent = 'This is taking longer than usual.'; $('slow').hidden = false; }, 20000);
-      frame.src = portalUrl(true);
+      setTimeout(function () { location.replace(portalUrl(true)); }, 350);
+      setTimeout(function () { $('splashMsg').textContent = 'This is taking longer than usual.'; $('slow').hidden = false; }, 15000);
     };
-    frame.addEventListener('load', function () {
-      if (!frame.src) return;
-      clearTimeout(slowTimer);
-      setTimeout(function () { $('splash').classList.add('fade'); }, 400);
-    });
-    $('retry').onclick = start;
+    $('retry').onclick = go;
     $('openBrowser').onclick = function (e) { e.preventDefault(); window.open(portalUrl(false), '_blank'); };
-    window.addEventListener('online', function () { if (!frame.src || !$('splash').classList.contains('fade')) start(); });
-    start();
+    window.addEventListener('online', go);
+    window.addEventListener('pageshow', function (e) { if (e.persisted) go(); });   // coming back to the app re-opens the portal
+    go();
     return;
   }
 

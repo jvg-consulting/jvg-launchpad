@@ -1,6 +1,6 @@
 /* JVG LaunchPad service worker: keeps the app shell available so it opens instantly.
    The portal itself always loads live from Google, so interns never see old data. */
-var CACHE = 'jvg-launchpad-v2';
+var CACHE = 'jvg-launchpad-v3';
 var SHELL = ['./', './index.html', './config.js', './manifest.webmanifest', './favicon.ico',
   './icon-192.png', './icon-512.png', './maskable-512.png', './apple-touch-icon.png', './icon.svg'];
 

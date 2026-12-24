@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JVG LaunchPad – Internship Portal</title>
+<meta name="theme-color" content="#1E2A4A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="JVG LaunchPad">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<style>
+/* Layout: portal shell – slim top bar with a small logo, one centred working column per screen. */
+:root{
+  --navy:#1E2A4A; --navy-2:#2E3D6B; --saffron:#D9822B; --saffron-soft:#FBEBD9; --ink:#1C2333; --muted:#5E6679; --line:#DDE1EA;
+  --bg:#F5F6F9; --card:#FFFFFF; --ok:#1F7A45; --ok-soft:#E3F3E9; --warn:#8A5300; --warn-soft:#FFF3DA; --bad:#B42318; --bad-soft:#FDE8E6;
+  --sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; --serif:"Source Serif 4",Georgia,serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans)}
+[hidden]{display:none!important}
+a{color:var(--navy-2)}
+.top{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top .in{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-width:0}
+.brand img{height:30px;width:auto}
+.brand b{font-size:15px;letter-spacing:.01em;white-space:nowrap}
+.brand span{display:block;font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.top .sp{flex:1}
+.who{font-size:14px;color:var(--muted);text-align:right;line-height:1.2}
+.who b{color:var(--ink);display:block}
+main{max-width:1080px;margin:0 auto;padding:24px 16px 56px}
+.narrow{max-width:760px;margin:0 auto}
+h1,h2,h3{font-family:var(--serif);color:var(--navy);margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.1}
+h2{font-size:24px} h3{font-size:18px}
+.lead{font-size:18px;color:var(--muted);max-width:60ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+.stack{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);align-content:start}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--saffron);font-weight:700}
+.btn{font:600 15px var(--sans);border-radius:8px;padding:11px 18px;border:1px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.ghost{background:transparent;color:var(--navy)}
+.btn.sa{background:var(--saffron);border-color:var(--saffron)}
+.btn.sm{padding:7px 12px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.chip:focus-visible{outline:3px solid #9DB0E6;outline-offset:1px}
+.link{background:none;border:none;color:var(--navy-2);font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}
+label .opt{font-weight:400;color:var(--muted)}
+input,select,textarea{width:100%;font:16px var(--sans);color:var(--ink);background:#fff;border:1px solid #C9CFDB;border-radius:8px;padding:10px 12px}
+textarea{min-height:110px;resize:vertical;line-height:1.45}
+.f{min-width:0}
+.f.bad input,.f.bad select,.f.bad textarea{border-color:var(--bad);background:#FFFBFA}
+.err{color:var(--bad);font-size:13.5px;margin-top:5px}
+.hint{color:var(--muted);font-size:13.5px;margin-top:5px}
+.row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.row .grow{flex:1 1 220px}
+.sect{border-top:1px solid var(--line);padding-top:18px;margin-top:6px}
+.sect h3{margin-bottom:12px;display:flex;gap:10px;align-items:center}
+.num{width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font:700 13px var(--sans);display:inline-grid;place-items:center;flex:none}
+.msg{border-radius:8px;padding:11px 14px;font-size:15px}
+.msg.ok{background:var(--ok-soft);color:var(--ok)} .msg.bad{background:var(--bad-soft);color:var(--bad)} .msg.info{background:#EAF0FB;color:var(--navy-2)} .msg.warn{background:var(--warn-soft);color:var(--warn)}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:99px;background:#EEF1F7;color:var(--navy-2)}
+.tag.ok{background:var(--ok-soft);color:var(--ok)} .tag.bad{background:var(--bad-soft);color:var(--bad)} .tag.warn{background:var(--warn-soft);color:var(--warn)}
+/* welcome */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:center;padding:20px 0 8px}
+.hero .panel{background:var(--navy);color:#fff;border-radius:16px;padding:26px;position:relative;overflow:hidden}
+.hero .panel h3{color:#fff;font-size:20px}
+.hero .panel ol{margin:14px 0 0;padding-left:20px;display:grid;gap:10px}
+.hero .panel li::marker{color:var(--saffron);font-weight:700}
+.hero .panel .glow{position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(217,130,43,.45),transparent 70%)}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:28px}
+.pillar{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.pillar b{display:block;font-family:var(--serif);font-size:18px;color:var(--navy);margin-bottom:4px}
+.quote{margin-top:28px;border-left:4px solid var(--saffron);padding:6px 0 6px 16px;font-family:var(--serif);font-size:20px;color:var(--navy);max-width:60ch}
+footer{max-width:1080px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:13px;display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}
+/* coach */
+.coach{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-size:13px}
+.coach span{color:var(--muted)} .coach span.y{color:var(--ok)} .coach span.n{color:var(--bad)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid #C9CFDB;border-radius:99px;padding:7px 13px;background:#fff;cursor:pointer;font:500 14px var(--sans);color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.example{background:var(--saffron-soft);border-radius:8px;padding:10px 12px;font-size:14px;color:#6B4210}
+/* dashboard */
+.count{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+.ring{width:118px;height:118px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--saffron) calc(var(--p)*1%),#E9ECF3 0)}
+.ring>div{width:94px;height:94px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center;line-height:1}
+.ring b{font:700 34px var(--serif);color:var(--navy)} .ring small{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat b{display:block;font:700 26px var(--serif);color:var(--navy);font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+.big-att{font-size:18px;padding:16px 26px}
+.hist{display:grid;gap:10px}
+.hist .h{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}
+.stars{color:var(--saffron);letter-spacing:2px}
+/* admin */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{background:#F0F2F7;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+tr.click{cursor:pointer} tr.click:hover td{background:#F8F9FC}
+.bar{height:8px;border-radius:99px;background:#E9ECF3;overflow:hidden;min-width:90px}
+.bar>i{display:block;height:100%;background:var(--saffron)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.tabs button{border:none;background:none;font:600 15px var(--sans);color:var(--muted);padding:10px 12px;border-bottom:3px solid transparent;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--navy);border-bottom-color:var(--saffron)}
+.drawer{position:fixed;inset:0;background:rgba(20,26,40,.45);display:flex;justify-content:flex-end;z-index:20}
+.drawer .pane{width:min(820px,100%);background:var(--bg);height:100%;overflow:auto;padding:20px 18px 40px}
+.kv{display:grid;grid-template-columns:170px minmax(0,1fr);gap:6px 14px;font-size:14.5px}
+.kv dt{color:var(--muted)} .kv dd{margin:0;overflow-wrap:anywhere}
+.spark{display:flex;align-items:flex-end;gap:3px;height:60px}
+.spark i{flex:1;background:var(--navy-2);border-radius:3px 3px 0 0;min-width:5px}
+.getapp{position:fixed;inset:0;z-index:40;background:rgba(18,26,48,.55);display:grid;place-items:end center;padding:16px}
+.getapp .box{width:min(440px,100%);background:#fff;border-radius:18px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:up .4s cubic-bezier(.2,.8,.2,1) both;text-align:center}
+@media (min-width:700px){.getapp{place-items:center}}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.getapp .ic{width:76px;height:76px;border-radius:18px;margin:0 auto 12px;background:linear-gradient(135deg,#2F4486,#1E2A4A 55%,#121A30);display:grid;place-items:center;box-shadow:0 10px 24px rgba(30,42,74,.35)}
+.getapp h3{font-size:22px}
+.getapp p{color:var(--muted);margin:6px 0 16px}
+.getapp .btn{width:100%;padding:14px;font-size:17px;text-decoration:none}
+.busy{position:fixed;inset:0;background:rgba(245,246,249,.6);display:grid;place-items:center;z-index:50}
+.spin{width:42px;height:42px;border-radius:50%;border:4px solid #D7DCE8;border-top-color:var(--saffron);animation:sp 0.8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.count{grid-template-columns:1fr;justify-items:start}.kv{grid-template-columns:1fr}.brand b{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="#" id="homeLink"><img src="data:image/jpeg;base64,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" alt="JVG logo"><div><b>JVG LaunchPad</b><span>Internship Portal · JVG Management Consulting</span></div></a>
+  <div class="sp"></div>
+  <div id="topActions"></div>
+</div></header>
+
+<main>
+<!-- ============ WELCOME ============ -->
+<section id="s-welcome" hidden>
+  <div class="hero">
+    <div class="stack">
+      <div class="eyebrow">Internship Programme</div>
+      <h1>Welcome to JVG. Your career starts with real work.</h1>
+      <p class="lead">For the length of your internship you will work on live assignments in staffing, payroll and HR operations, guided by a mentor who reviews what you do every day. You leave with skills you can name, proof of what you did, and a clear plan for the next five years.</p>
+      <div class="row"><button class="btn sa" data-go="register">Register as an intern</button><button class="btn ghost" data-go="login">Sign in</button></div>
+    </div>
+    <div class="panel"><div class="glow"></div>
+      <h3>How your internship works</h3>
+      <ol>
+        <li><b>Register</b> and verify your email. We review and approve your place.</li>
+        <li><b>Sign in</b> and add your bank details so your stipend can be paid.</li>
+        <li><b>Set your goals</b> for one, three and five years, in specific terms.</li>
+        <li><b>Every day</b>: mark attendance, then log your assignment, what you did, what you learnt and how you will use it.</li>
+        <li><b>Your mentor</b> reviews your log, and your record grows into a portfolio of your work.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="pillars">
+    <div class="pillar"><b>Learn on real work</b>Assignments come from live client requirements, not textbook exercises.</div>
+    <div class="pillar"><b>Reflect every day</b>Writing down what you learnt and how you will apply it turns experience into skill.</div>
+    <div class="pillar"><b>Grow with a mentor</b>Daily feedback and ratings show you exactly where you are improving.</div>
+  </div>
+  <p class="quote">"Tell me and I forget, teach me and I may remember, involve me and I learn."</p>
+</section>
+
+<!-- ============ REGISTER ============ -->
+<section id="s-register" hidden class="narrow">
+  <div class="card stack" id="regCard">
+    <div><div class="eyebrow">Step 1 of 2 · Registration</div><h2>Register for the internship</h2>
+      <p class="hint">All fields are needed unless marked optional. Your email is verified with a one-time code.</p></div>
+    <form id="regForm" novalidate class="stack">
+      <div class="sect"><h3><span class="num">1</span>About you</h3>
+        <div class="grid2">
+          <div class="f" data-f="fullName"><label for="r-fullName">Full name</label><input id="r-fullName" name="fullName" autocomplete="name" placeholder="First and last name"></div>
+          <div class="f" data-f="mobile"><label for="r-mobile">Mobile number</label><input id="r-mobile" name="mobile" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile"></div>
+          <div class="f" data-f="college"><label for="r-college">College / institution <span class="opt">(optional)</span></label><input id="r-college" name="college"></div>
+          <div class="f" data-f="course"><label for="r-course">Course and year <span class="opt">(optional)</span></label><input id="r-course" name="course" placeholder="e.g. MBA HR, 2nd year"></div>
+        </div>
+        <div class="row" style="margin-top:14px">
+          <div class="f grow" data-f="email"><label for="r-email">Email</label><input id="r-email" name="email" type="email" autocomplete="email"></div>
+          <button type="button" class="btn ghost" id="sendOtp">Send code</button>
+        </div>
+        <div class="f" data-f="otp" style="margin-top:12px;max-width:240px"><label for="r-otp">6-digit email code</label><input id="r-otp" name="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></div>
+        <div id="otpMsg"></div>
+      </div>
+      <div class="sect"><h3><span class="num">2</span>Address</h3>
+        <div class="f" data-f="addressLine"><label for="r-addressLine">House, street and area</label><input id="r-addressLine" name="addressLine" autocomplete="street-address"></div>
+        <div class="grid3" style="margin-top:12px">
+          <div class="f" data-f="city"><label for="r-city">City</label><input id="r-city" name="city" autocomplete="address-level2"></div>
+          <div class="f" data-f="state"><label for="r-state">State</label><select id="r-state" name="state"></select></div>
+          <div class="f" data-f="pin"><label for="r-pin">PIN code</label><input id="r-pin" name="pin" inputmode="numeric" maxlength="6" autocomplete="postal-code"></div>
+        </div>
+      </div>
+      <div class="sect"><h3><span class="num">3</span>Family</h3>
+        <div class="grid2">
+          <div class="f" data-f="fatherName"><label for="r-fatherName">Father's name</label><input id="r-fatherName" name="fatherName"></div>
+          <div class="f" data-f="fatherOccupation"><label for="r-fatherOccupation">Father's occupation</label><input id="r-fatherOccupation" name="fatherOccupation"></div>
+          <div class="f" data-f="fatherMobile"><label for="r-fatherMobile">Father's mobile number</label><input id="r-fatherMobile" name="fatherMobile" inputmode="tel" placeholder="10-digit mobile"></div>
+          <div></div>
+          <div class="f" data-f="motherName"><label for="r-motherName">Mother's name</label><input id="r-motherName" name="motherName"></div>
+          <div class="f" data-f="motherOccupation"><label for="r-motherOccupation">Mother's occupation</label><input id="r-motherOccupation" name="motherOccupation"></div>
+          <div class="f" data-f="motherMobile"><label for="r-motherMobile">Mother's mobile number <span class="opt">(optional)</span></label><input id="r-motherMobile" name="motherMobile" inputmode="tel" placeholder="10-digit mobile"></div>
+        </div>
+      </div>
+      <div class="sect"><h3><span class="num">4</span>Create your password</h3>
+        <div class="grid2">
+          <div class="f" data-f="password"><label for="r-password">Password</label><input id="r-password" name="password" type="password" autocomplete="new-password"><div class="hint">At least 8 characters, with letters and numbers.</div></div>
+          <div class="f" data-f="password2"><label for="r-password2">Confirm password</label><input id="r-password2" name="password2" type="password" autocomplete="new-password"></div>
+        </div>
+      </div>
+      <div id="regMsg"></div>
+      <div class="row"><button class="btn sa" type="submit">Submit registration</button><button type="button" class="link" data-go="login">Already registered? Sign in</button></div>
+    </form>
+  </div>
+  <div class="card stack" id="regDone" hidden>
+    <div class="eyebrow">Registration received</div><h2>Thank you. You're on the list.</h2>
+    <p>Your intern ID is <b id="regId"></b>. We have emailed you a confirmation. Once our team approves your registration you will get another email, and then you can sign in.</p>
+    <div><button class="btn" data-go="login">Go to sign in</button></div>
+  </div>
+</section>
+
+<!-- ============ LOGIN ============ -->
+<section id="s-login" hidden class="narrow" style="max-width:460px">
+  <div class="card stack" id="loginCard">
+    <div><div class="eyebrow">Step 2 of 2 · Sign in</div><h2>Sign in</h2></div>
+    <form id="loginForm" class="stack" novalidate>
+      <div class="f"><label for="l-id">Email or mobile number</label><input id="l-id" autocomplete="username"></div>
+      <div class="f"><label for="l-pw">Password</label><input id="l-pw" type="password" autocomplete="current-password"></div>
+      <div id="loginMsg"></div>
+      <div class="row"><button class="btn" type="submit">Sign in</button><button type="button" class="link" id="forgot">Forgot password?</button></div>
+    </form>
+    <p class="hint">New here? <button class="link" data-go="register">Register as an intern</button></p>
+  </div>
+  <div class="card stack" id="resetCard" hidden>
+    <div><div class="eyebrow">Reset password</div><h2>Set a new password</h2></div>
+    <div class="row"><div class="f grow"><label for="x-email">Registered email</label><input id="x-email" type="email"></div><button class="btn ghost" id="xSend" type="button">Send code</button></div>
+    <div class="grid2">
+      <div class="f"><label for="x-code">Email code</label><input id="x-code" inputmode="numeric" maxlength="6"></div>
+      <div></div>
+      <div class="f"><label for="x-pw">New password</label><input id="x-pw" type="password" autocomplete="new-password"></div>
+      <div class="f"><label for="x-pw2">Confirm new password</label><input id="x-pw2" type="password" autocomplete="new-password"></div>
+    </div>
+    <div id="resetMsg"></div>
+    <div class="row"><button class="btn" id="xSave" type="button">Save new password</button><button class="link" type="button" id="xBack">Back to sign in</button></div>
+  </div>
+</section>
+
+<!-- ============ BANK ============ -->
+<section id="s-bank" hidden class="narrow">
+  <div class="card stack">
+    <div><div class="eyebrow">Before you begin · 1 of 2</div><h2>Bank details for your stipend</h2>
+      <p class="hint">Your internship stipend is paid straight into this account. Use an account in your own name. Only JVG management can see these details.</p></div>
+    <form id="bankForm" class="stack" novalidate>
+      <div class="f" data-f="holder"><label for="b-holder">Account holder name</label><input id="b-holder" autocomplete="cc-name"><div class="hint">Exactly as printed on your passbook or cheque.</div></div>
+      <div class="grid2">
+        <div class="f" data-f="account"><label for="b-account">Account number</label><input id="b-account" inputmode="numeric" autocomplete="off"></div>
+        <div class="f" data-f="account2"><label for="b-account2">Re-enter account number</label><input id="b-account2" inputmode="numeric" autocomplete="off"></div>
+      </div>
+      <div class="f" data-f="ifsc" style="max-width:320px"><label for="b-ifsc">IFSC code</label><input id="b-ifsc" maxlength="11" style="text-transform:uppercase" autocomplete="off"><div class="hint">11 characters, e.g. SBIN0020245. Printed on your cheque book.</div></div>
+      <div id="ifscInfo"></div>
+      <div class="grid2" id="manualBank">
+        <div class="f" data-f="bank"><label for="b-bank">Bank name</label><input id="b-bank" placeholder="Fills in from the IFSC code"></div>
+        <div class="f" data-f="branch"><label for="b-branch">Branch</label><input id="b-branch" placeholder="Fills in from the IFSC code"></div>
+      </div>
+      <div id="bankMsg"></div>
+      <div><button class="btn sa" type="submit">Save bank details and continue</button></div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ GOALS ============ -->
+<section id="s-goals" hidden class="narrow">
+  <div class="card stack">
+    <div><div class="eyebrow">Before you begin · 2 of 2</div><h2>Your interests and goals</h2>
+      <p class="hint">Be specific. A goal you can measure is a goal you can plan for. The coach under each box tells you what is still missing.</p></div>
+    <form id="goalForm" class="stack" novalidate>
+      <div class="f" data-f="interests"><label>Areas of interest <span class="opt">(pick one or more)</span></label><div class="chips" id="chips"></div></div>
+      <div class="f" data-f="interestDetail"><label for="g-interestDetail">Why these areas, and what exactly do you want to learn in them?</label><textarea id="g-interestDetail" data-kind="interest"></textarea><div class="coach"></div></div>
+      <div class="example"><b>What "specific" looks like:</b> "Within 12 months, by December 2027, I will work as a Recruitment Executive at a staffing firm, closing at least 15 positions a month, and complete the SHRM-CP certification." – not "I want a good job in HR."</div>
+      <div class="f" data-f="g1"><label for="g-g1">1-year goal</label><textarea id="g-g1" data-kind="goal" placeholder="What role, skill or result, measured how, by which month?"></textarea><div class="coach"></div></div>
+      <div class="f" data-f="g3"><label for="g-g3">3-year goal</label><textarea id="g-g3" data-kind="goal" placeholder="Where will you be working, in what position, responsible for what, by when?"></textarea><div class="coach"></div></div>
+      <div class="f" data-f="g5"><label for="g-g5">5-year goal</label><textarea id="g-g5" data-kind="goal" placeholder="The role, scale (team / clients / salary) and qualifications you will have by 20XX."></textarea><div class="coach"></div></div>
+      <div id="goalMsg"></div>
+      <div><button class="btn sa" type="submit">Save goals and go to my dashboard</button></div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ DASHBOARD ============ -->
+<section id="s-home" hidden>
+  <div class="stack">
+    <div class="grid2" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)">
+      <div class="card count" id="countCard"></div>
+      <div class="card stack" id="attCard"></div>
+    </div>
+    <div class="grid3" id="stats"></div>
+    <div class="card stack" id="logCard">
+      <div class="row" style="justify-content:space-between"><div><div class="eyebrow">Daily learning log</div><h2 id="logTitle">Today's log</h2></div><span id="logTag"></span></div>
+      <p class="hint" id="logHint">All four parts are mandatory every day. Write in full sentences, and name the exact task, tool, document or person. There is no upper word limit – write as much as you need.</p>
+      <div class="row" id="logDateRow" hidden style="align-items:center;gap:10px"><label for="d-date" style="margin:0">Log for</label><select id="d-date" style="width:auto"></select><span class="hint" style="margin:0">Missed a day? Pick it here to fill it in, so today's log stays free.</span></div>
+      <div id="logDone" class="stack" hidden></div>
+      <form id="logForm" class="stack" novalidate>
+        <div class="f" data-f="assignment"><label for="d-assignment">1 · Assignment given by your mentor today</label><textarea id="d-assignment" data-kind="assignment" style="min-height:80px" placeholder="e.g. Screen 20 CVs for the MTAR fitter requirement and shortlist candidates with ITI Fitter and 1+ year experience."></textarea><div class="coach"></div></div>
+        <div class="f" data-f="did"><label for="d-did">2 · What you did to complete it</label><textarea id="d-did" data-kind="did" placeholder="Steps you took, tools you used, people you spoke to, how much you finished."></textarea><div class="coach"></div></div>
+        <div class="f" data-f="outcome"><label for="d-outcome">3 · Learning outcome</label><textarea id="d-outcome" data-kind="outcome" placeholder="What can you do or understand now that you could not this morning? Be exact."></textarea><div class="coach"></div></div>
+        <div class="f" data-f="apply"><label for="d-apply">4 · How you will apply this learning</label><textarea id="d-apply" data-kind="apply" placeholder="Where, when and how you will use it – e.g. 'Tomorrow I will use the same checklist to …'"></textarea><div class="coach"></div></div>
+        <div id="logMsg"></div>
+        <div><button class="btn sa" type="submit" id="logBtn">Submit today's log</button> <button class="btn ghost" type="button" id="logCancel" hidden>Cancel</button></div>
+      </form>
+    </div>
+    <div class="grid2">
+      <div class="card stack"><div class="eyebrow">Mentor feedback</div><h3>Recent logs</h3><div class="hist" id="hist"></div></div>
+      <div class="card stack"><div class="eyebrow">Your plan</div><h3>Goals</h3><div id="myGoals" class="stack" style="font-size:15px"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ADMIN LOGIN ============ -->
+<section id="s-alogin" hidden class="narrow" style="max-width:420px">
+  <div class="card stack"><div><div class="eyebrow">Management</div><h2>Management sign-in</h2></div>
+    <div class="f"><label for="a-pw">Management password</label><input id="a-pw" type="password" autocomplete="current-password"></div>
+    <div id="aMsg"></div><div><button class="btn" id="aGo">Sign in</button></div></div>
+</section>
+
+<!-- ============ ADMIN ============ -->
+<section id="s-admin" hidden>
+  <div class="stack">
+    <div class="row" style="justify-content:space-between"><div><div class="eyebrow">Management console</div><h2>Interns</h2></div>
+      <div class="row"><button class="btn ghost sm" id="refresh" type="button">Refresh</button><a class="btn ghost sm" id="sheetLink" target="_blank" rel="noopener">Open data sheet</a><a class="btn sm" id="xlsxLink" target="_blank" rel="noopener">Download Excel summary</a></div></div>
+    <div class="tiles" id="tiles"></div>
+    <div class="tabs" role="tablist" id="atabs">
+      <button role="tab" data-t="active" aria-selected="true">Active interns</button><button role="tab" data-t="pending" aria-selected="false">Waiting for approval</button>
+      <button role="tab" data-t="all" aria-selected="false">All</button><button role="tab" data-t="settings" aria-selected="false">Settings</button></div>
+    <div id="atab"></div>
+  </div>
+</section>
+<div id="drawer" class="drawer" hidden><div class="pane" id="pane"></div></div>
+</main>
+<footer><span>© JVG Management Consulting Pvt. Ltd. · Secunderabad</span><span><a id="appLink" href="#" target="_top" hidden>Get the app</a><span id="appSep" hidden> · </span><span id="ver"></span> · <a id="mgmtLink" href="#">Management</a></span></footer>
+<div class="getapp" id="getApp" hidden role="dialog" aria-modal="true" aria-labelledby="gaT"><div class="box">
+  <div class="ic"><svg width="50" height="50" viewBox="90 70 330 350" aria-hidden="true"><defs><linearGradient id="gaA" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#E07A1F"/><stop offset="1" stop-color="#FFD780"/></linearGradient></defs><rect x="112" y="318" width="66" height="94" rx="14" fill="#fff" opacity=".75"/><rect x="196" y="262" width="66" height="150" rx="14" fill="#fff" opacity=".9"/><rect x="280" y="206" width="66" height="206" rx="14" fill="#fff"/><path d="M96 286 C 176 270, 262 218, 340 128" fill="none" stroke="url(#gaA)" stroke-width="28" stroke-linecap="round"/><path d="M396 74 L 384 178 L 350 146 L 314 120 Z" fill="#FFD780" stroke="#FFD780" stroke-width="10" stroke-linejoin="round"/></svg></div>
+  <h3 id="gaT">Get the JVG LaunchPad app</h3>
+  <p>Mark attendance and write your daily log in one tap, straight from your home screen.</p>
+  <a class="btn sa" id="gaGo" target="_top" rel="noopener">Download the app</a>
+  <div style="margin-top:10px"><button class="link" id="gaNo" type="button">Not now – continue here</button></div>
+</div></div>
+<div class="busy" id="busy" hidden><div class="spin" aria-label="Working"></div></div>
+
+<script>
+// JVG LaunchPad: this page lives on GitHub and talks to the portal (Apps Script) in the background, without
+// Google sign-in cookies, so it opens the same way for everyone, however many Google accounts are signed in.
+var API_URL = String(window.JVG_PORTAL_URL || '').trim();
+var MODE = /[?&]admin=1/.test(location.search) ? 'admin' : 'intern';
+var APP_URL = location.origin + location.pathname;
+var IN_APP = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true || /[?&]source=app/.test(location.search);
+var INSTALL_URL = location.origin + location.pathname.replace(/[^\/]*$/, '');
+var $ = function (id) { return document.getElementById(id); };
+var S = { token: null, state: null, admin: null, cfg: null, ov: null, tab: 'active' };
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function store(k, v) { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch (e) {} }
+function load(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+function call(fn) {
+  var args = Array.prototype.slice.call(arguments, 1);
+  if (!/^https:\/\/script\.google\.com\//.test(API_URL)) return Promise.reject('The portal link is not set up in config.js. Please contact JVG.');
+  return fetch(API_URL, { method: 'POST', body: JSON.stringify({ fn: fn, args: args }), headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                          credentials: 'omit', redirect: 'follow', cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw 'The portal server is busy (error ' + r.status + '). Please try again in a minute.'; return r.text(); })
+    .then(function (t) {
+      var j; try { j = JSON.parse(t); } catch (e) { throw 'The portal server did not answer properly. Please try again in a minute; if it repeats, tell your mentor.'; }
+      if (!j.ok) throw j.error || 'Something went wrong.';
+      if (j.result === null || j.result === undefined) throw 'The server sent an empty reply. Please try again; if it repeats, tell your mentor.';
+      return j.result;
+    })
+    .catch(function (e) {
+      if (typeof e === 'string') throw e;
+      if (!navigator.onLine) throw 'You are offline. Connect to the internet and try again.';
+      throw 'Could not reach the portal. Check your internet connection and try again.';
+    });
+}
+if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+function busy(on) { $('busy').hidden = !on; }
+async function run(p, msgEl) {
+  busy(true);
+  try { return await p; }
+  catch (e) {
+    if (String(e).indexOf('SESSION_EXPIRED') >= 0) {
+      if (S.admin && !S.token) { S.admin = null; store('jvg_admin', null); $('drawer').hidden = true; show('alogin'); msg('aMsg', 'info', 'Please sign in again.'); }
+      else signOut('Your session has ended. Please sign in again.');
+      return null;
+    }
+    if (msgEl) msg(msgEl, 'bad', e); else alertBox(e); return null;
+  } finally { busy(false); }
+}
+function msg(el, kind, text) { el = typeof el === 'string' ? $(el) : el; el.innerHTML = text ? '<div class="msg ' + kind + '">' + esc(text) + '</div>' : ''; }
+function alertBox(t) { var m = document.createElement('div'); m.className = 'msg bad'; m.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:640px;margin:auto'; m.textContent = t; document.body.appendChild(m); setTimeout(function () { m.remove(); }, 6000); }
+function show(id) {
+  ['welcome', 'register', 'login', 'bank', 'goals', 'home', 'alogin', 'admin'].forEach(function (s) { $('s-' + s).hidden = s !== id; });
+  topbar(id); window.scrollTo(0, 0);
+}
+function topbar(id) {
+  var t = $('topActions');
+  if (S.state && ['bank', 'goals', 'home'].indexOf(id) >= 0) t.innerHTML = '<div class="row" style="gap:12px;align-items:center"><div class="who"><b>' + esc(S.state.name) + '</b>' + esc(S.state.internId) + '</div><button class="btn ghost sm" id="out">Sign out</button></div>';
+  else if (id === 'admin') t.innerHTML = '<button class="btn ghost sm" id="aout">Sign out</button>';
+  else if (id === 'welcome') t.innerHTML = '<button class="btn ghost sm" data-go="login">Sign in</button>';
+  else t.innerHTML = '';
+  var o = $('out'); if (o) o.onclick = function () { call('logout', S.token); signOut(); };
+  var ao = $('aout'); if (ao) ao.onclick = function () { S.admin = null; store('jvg_admin', null); show('alogin'); };
+}
+function signOut(note) { S.token = null; S.state = null; store('jvg_tok', null); show('login'); if (note) msg('loginMsg', 'info', note); }
+function showErrors(form, errors) {
+  form.querySelectorAll('.f').forEach(function (f) { f.classList.remove('bad'); var e = f.querySelector('.err'); if (e) e.remove(); });
+  var first = null;
+  Object.keys(errors || {}).forEach(function (k) {
+    var f = form.querySelector('.f[data-f="' + k + '"]'); if (!f) return;
+    f.classList.add('bad'); var d = document.createElement('div'); d.className = 'err'; d.textContent = errors[k]; f.appendChild(d); if (!first) first = f;
+  });
+  if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+document.addEventListener('click', function (e) { var g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); show(g.dataset.go); } });
+$('homeLink').onclick = function (e) { e.preventDefault(); if (S.state) route(); else show('welcome'); };
+$('mgmtLink').onclick = function (e) { e.preventDefault(); if (S.admin) adminLoad(); else show('alogin'); };
+
+/* ---------------- specificity coach (same rules as the server) ---------------- */
+var VAGUE = ['successful','success','good job','good company','good position','good salary','well settled','settled','happy','better','best','something',
+  'etc','try to','trying','maybe','hopefully','some','many things','lot of things','a lot','learn more','gain knowledge','gain experience','good','nice','big'];
+function clean(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+function wc(s) { return clean(s) ? clean(s).split(' ').length : 0; }
+function vagueIn(t) { return VAGUE.filter(function (v) { return t.indexOf(' ' + v + ' ') >= 0 || t.indexOf(' ' + v + ',') >= 0 || t.indexOf(' ' + v + '.') >= 0; }); }
+var MINW = { goal: 25, interest: 15, assignment: 8, did: 20, outcome: 20, apply: 20 };
+function coachChecks(text, kind) {
+  var t = ' ' + clean(text).toLowerCase() + ' ', w = wc(text), out = [], found = vagueIn(t);
+  out.push([w >= MINW[kind], w >= MINW[kind] ? w + ' words' : 'at least ' + MINW[kind] + ' words (now ' + w + ')']);
+  if (kind === 'goal') {
+    out.push([/\d/.test(t) || /(lakh|crore|percent|first|top|certif|cfa|ca |cma|mba|shrm|manager|lead|head|director|founder|analyst|consultant|officer|executive)/.test(t), 'measurable (role, number, certification)']);
+    out.push([/(by |within|before|end of|month|year|quarter|20\d\d)/.test(t), 'by when']);
+    out.push([!found.length, found.length ? 'vague: ' + found.slice(0, 3).join(', ') : 'no vague words']);
+  }
+  if (kind === 'outcome' || kind === 'apply' || kind === 'did') out.push([found.length < 2, found.length >= 2 ? 'too general: ' + found.slice(0, 3).join(', ') : 'specific']);
+  if (kind === 'apply') out.push([/(will|plan|going to|tomorrow|next|use|apply|create|prepare|build|practise|practice|implement)/.test(t), 'says what you will do']);
+  return out;
+}
+function wireCoach(root) {
+  root.querySelectorAll('textarea[data-kind]').forEach(function (ta) {
+    var box = ta.parentNode.querySelector('.coach');
+    var upd = function () { box.innerHTML = coachChecks(ta.value, ta.dataset.kind).map(function (c) { return '<span class="' + (c[0] ? 'y' : (ta.value ? 'n' : '')) + '">' + (c[0] ? '✓ ' : '○ ') + esc(c[1]) + '</span>'; }).join(''); };
+    ta.addEventListener('input', upd); upd();
+  });
+}
+
+/* ---------------- registration ---------------- */
+function formData(form) { var o = {}; form.querySelectorAll('input,select,textarea').forEach(function (i) { if (i.name) o[i.name] = i.value; }); return o; }
+$('sendOtp').onclick = async function () {
+  var r = await run(call('sendEmailOtp', $('r-email').value, 'register'), 'otpMsg'); if (r) { msg('otpMsg', 'ok', r.message); $('r-otp').focus(); }
+};
+$('regForm').onsubmit = async function (e) {
+  e.preventDefault(); msg('regMsg');
+  var r = await run(call('register', formData(this)), 'regMsg'); if (!r) return;
+  if (!r.ok) { showErrors(this, r.errors); msg('regMsg', 'bad', 'Please correct the highlighted fields.'); return; }
+  showErrors(this, {}); $('regCard').hidden = true; $('regDone').hidden = false; $('regId').textContent = r.internId; window.scrollTo(0, 0);
+};
+
+/* ---------------- login / reset ---------------- */
+$('loginForm').onsubmit = async function (e) {
+  e.preventDefault(); msg('loginMsg');
+  var r = await run(call('login', $('l-id').value, $('l-pw').value), 'loginMsg'); if (!r) return;
+  S.token = r.token; S.state = r.state; store('jvg_tok', r.token); $('l-pw').value = ''; route();
+};
+$('forgot').onclick = function () { $('loginCard').hidden = true; $('resetCard').hidden = false; $('x-email').value = /@/.test($('l-id').value) ? $('l-id').value : ''; };
+$('xBack').onclick = function () { $('loginCard').hidden = false; $('resetCard').hidden = true; };
+$('xSend').onclick = async function () { var r = await run(call('sendEmailOtp', $('x-email').value, 'reset'), 'resetMsg'); if (r) msg('resetMsg', 'ok', r.message); };
+$('xSave').onclick = async function () {
+  var r = await run(call('resetPassword', $('x-email').value, $('x-code').value, $('x-pw').value, $('x-pw2').value), 'resetMsg');
+  if (r) { $('xBack').onclick(); msg('loginMsg', 'ok', 'Password changed. Sign in with your new password.'); }
+};
+
+/* ---------------- routing after sign-in ---------------- */
+function route() {
+  var s = S.state;
+  if (s.needsBank) { show('bank'); $('b-holder').value = $('b-holder').value || s.name; return; }
+  if (s.needsGoals) { show('goals'); return; }
+  renderHome(); show('home');
+}
+
+/* ---------------- bank ---------------- */
+var ifscTimer;
+$('b-ifsc').addEventListener('input', function () {
+  var v = this.value.toUpperCase().trim(); clearTimeout(ifscTimer); $('ifscInfo').innerHTML = '';
+  if (v.length !== 11) return;
+  ifscTimer = setTimeout(async function () {
+    try {
+      var r = await call('lookupIfsc', v);
+      if (!r.ok) { $('ifscInfo').innerHTML = '<div class="msg bad">' + esc(r.message) + '</div>'; }
+      else if (r.verified) { $('ifscInfo').innerHTML = '<div class="msg ok">✓ IFSC verified – ' + esc(r.bank) + ', ' + esc(r.branch) + (r.city ? ', ' + esc(r.city) : '') + '</div>'; $('b-bank').value = r.bank || ''; $('b-branch').value = r.branch || ''; }
+      else { $('ifscInfo').innerHTML = '<div class="msg warn">Could not look this IFSC up right now. Type the bank name and branch below.</div>'; }
+    } catch (e) {}
+  }, 350);
+});
+$('bankForm').onsubmit = async function (e) {
+  e.preventDefault(); msg('bankMsg');
+  var r = await run(call('saveBank', S.token, { holder: $('b-holder').value, account: $('b-account').value, account2: $('b-account2').value, ifsc: $('b-ifsc').value, bank: $('b-bank').value, branch: $('b-branch').value }), 'bankMsg');
+  if (!r) return; if (!r.ok) { showErrors(this, r.errors); return; }
+  S.state = r.state; route();
+};
+
+/* ---------------- goals ---------------- */
+var AREAS = ['Recruitment & Talent Acquisition','Payroll & Statutory Compliance','HR Operations','Labour Law','Training & Development','Client Servicing & Account Management',
+  'Sales & Business Development','Finance & Accounts','Data, MIS & Excel','Marketing & Employer Branding','Operations & Workforce Management'];
+function renderChips(sel) {
+  sel = sel || [];
+  $('chips').innerHTML = AREAS.map(function (a) { return '<button type="button" class="chip" aria-pressed="' + (sel.indexOf(a) >= 0) + '">' + esc(a) + '</button>'; }).join('');
+  $('chips').querySelectorAll('.chip').forEach(function (c) { c.onclick = function () { c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true'); }; });
+}
+$('goalForm').onsubmit = async function (e) {
+  e.preventDefault(); msg('goalMsg');
+  var sel = Array.prototype.map.call($('chips').querySelectorAll('.chip[aria-pressed=true]'), function (c) { return c.textContent; });
+  var r = await run(call('saveGoals', S.token, { interests: sel, interestDetail: $('g-interestDetail').value, g1: $('g-g1').value, g3: $('g-g3').value, g5: $('g-g5').value }), 'goalMsg');
+  if (!r) return;
+  if (!r.ok) { showErrors(this, r.errors); msg('goalMsg', 'warn', 'Almost there – make the highlighted answers more specific.'); return; }
+  S.state = r.state; route();
+};
+
+/* ---------------- dashboard ---------------- */
+function fmt(d) { if (!d) return ''; var p = d.split('-'); return new Date(Date.UTC(+p[0], p[1] - 1, +p[2])).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' }); }
+function stars(n) { n = Number(n) || 0; return n ? '<span class="stars">' + '★'.repeat(n) + '<span style="color:#D7DCE8">' + '★'.repeat(5 - n) + '</span></span>' : '<span class="tag">Not reviewed yet</span>'; }
+function renderHome() {
+  var s = S.state, p = s.duration ? Math.round(100 * Math.min(s.daysElapsed, s.duration) / s.duration) : 0;
+  var head = s.notStarted ? 'Your internship starts on ' + fmt(s.startDate) : s.finished ? 'Your internship is complete' : (s.daysLeft === 0 ? 'Last day today' : s.daysLeft + ' days to go');
+  $('countCard').innerHTML = '<div class="ring" style="--p:' + p + '"><div><div><b>' + (s.daysLeft == null ? '–' : s.daysLeft) + '</b><small>days left</small></div></div></div>' +
+    '<div class="stack" style="gap:6px"><div class="eyebrow">Your internship</div><h2>' + esc(head) + '</h2>' +
+    '<div class="hint" style="font-size:15px">' + (s.startDate ? fmt(s.startDate) + ' – ' + fmt(s.endDate) + ' · ' + s.duration + ' days · day ' + Math.min(s.daysElapsed, s.duration) + ' of ' + s.duration : 'Dates will appear once management sets them.') + '</div>' +
+    '<div class="hint" style="font-size:15px">Mentor: <b>' + esc(s.mentor || '—') + '</b></div></div>';
+  var a = s.attendanceToday, canMark = s.startDate && !s.notStarted && !s.finished;
+  $('attCard').innerHTML = '<div class="eyebrow">Attendance · ' + fmt(s.today) + '</div>' + (a
+    ? '<div id="attMsg"></div><h3>✓ Marked at ' + esc(a.time) + '</h3><div class="hint" style="font-size:15px">' + esc(a.place || '') + '</div><div class="row" style="gap:6px"><span class="tag ok">Present today</span>' + (/^Not shared/.test(a.source || '') ? '<span class="tag warn">No location recorded – your mentor can see this</span>' : /^Network/.test(a.source || '') ? '<span class="tag">Approximate location</span>' : '') + '</div>'
+    : '<h3>Mark today\'s attendance</h3><p class="hint" style="margin:0">Press once when you start work. Your time and location are recorded.</p><div><button class="btn sa big-att" id="markBtn"' + (canMark ? '' : ' disabled') + '>I\'m here – mark attendance</button></div><div id="attMsg"></div>');
+  var mb = $('markBtn'); if (mb) mb.onclick = markAttendance;
+  $('stats').innerHTML = [[s.daysPresent, 'days present'], [s.logsSubmitted, 'daily logs submitted'], [s.avgRating ? s.avgRating.toFixed(1) + ' / 5' : '–', 'average mentor rating'],
+    [s.missedLogs.length, 'days with no log' + (s.missedLogs.length ? ': ' + s.missedLogs.slice(-3).map(fmt).join(', ') : '')]]
+    .map(function (x, i) { return '<div class="stat"' + (i === 3 && x[0] ? ' style="border-color:#F2B8B5;background:var(--bad-soft)"' : '') + '><b>' + x[0] + '</b><span>' + esc(x[1]) + '</span></div>'; }).join('');
+  var dates = s.logDates || [s.today];
+  if (!S.logDate || dates.indexOf(S.logDate) < 0) S.logDate = dates.indexOf(s.today) >= 0 ? s.today : (dates[dates.length - 1] || s.today);
+  var isToday = S.logDate === s.today;
+  $('logDateRow').hidden = dates.length < 2;
+  $('d-date').innerHTML = dates.slice().reverse().map(function (d) { return '<option value="' + d + '"' + (d === S.logDate ? ' selected' : '') + '>' + fmt(d) + (d === s.today ? ' (today)' : ' – missed, fill it now') + '</option>'; }).join('');
+  $('logTitle').textContent = isToday ? 'Today\'s log' : 'Log for ' + fmt(S.logDate);
+  var L = isToday ? s.logToday : null, f = $('logForm');
+  [['assignment', 'd-assignment'], ['did', 'd-did'], ['outcome', 'd-outcome'], ['apply', 'd-apply']].forEach(function (k) { var el = $(k[1]); if (!el.dataset.touched) el.value = L ? (L[k[0]] || '') : ''; el.disabled = false; });
+  var showDone = isToday && L && !S.editLog;
+  $('logDone').hidden = !showDone; $('logForm').hidden = !!showDone; $('logHint').hidden = !!showDone;
+  $('logCancel').hidden = !(isToday && L && S.editLog);
+  if (showDone) {
+    $('logDone').innerHTML = '<div class="msg ok" style="font-size:16px"><b>✓ Today\'s log is submitted</b>' + (L.at ? ' at ' + esc(L.at) : '') + (L.edited ? ' · last edited ' + esc(L.edited) : '') + '.<br>Your mentor will review it. See you tomorrow!</div>' +
+      '<div><button type="button" class="btn ghost sm" id="logEdit">Edit today\'s log</button> <span class="hint">You can change it until midnight.</span></div>';
+    $('logEdit').onclick = function () { S.editLog = true; untouchLog(); renderHome(); msg('logMsg'); $('d-assignment').focus(); };
+  }
+  $('logBtn').disabled = isToday && !a;
+  $('logBtn').textContent = !isToday ? 'Submit log for ' + fmt(S.logDate) : (!a ? 'Mark attendance above to submit' : (L ? 'Update today\'s log' : 'Submit today\'s log'));
+  $('logTag').innerHTML = !isToday ? '<span class="tag bad">Missed day</span>' : L ? '<span class="tag ok">Submitted</span>' : (a ? '<span class="tag warn">Due today</span>' : '<span class="tag">You can start typing – submit after attendance</span>');
+  wireCoach(f);
+  $('hist').innerHTML = s.history.length ? s.history.map(function (h) {
+    return '<div class="h"><div class="row" style="justify-content:space-between"><b>' + fmt(h.date) + '</b>' + stars(h.rating) + '</div><div class="hint" style="font-size:14px;margin-top:4px">' + esc(h.outcome).slice(0, 220) + '</div>' + (h.comment ? '<div style="font-size:14px;margin-top:6px"><b>Mentor:</b> ' + esc(h.comment) + '</div>' : '') + '</div>';
+  }).join('') : '<p class="hint">Your submitted logs and your mentor\'s ratings will appear here.</p>';
+  var g = s.goals;
+  $('myGoals').innerHTML = [['Interests', g.interests], ['1 year', g.g1], ['3 years', g.g3], ['5 years', g.g5]].map(function (x) { return '<div><b>' + x[0] + '</b><div class="hint" style="font-size:14.5px;color:var(--ink)">' + esc(x[1]) + '</div></div>'; }).join('') +
+    (s.bank ? '<div class="hint">Stipend account: ' + esc(s.bank.bank || '') + ' ••••' + esc(s.bank.last4) + ' (' + esc(s.bank.ifsc) + ')</div>' : '');
+}
+['d-assignment', 'd-did', 'd-outcome', 'd-apply'].forEach(function (id) { $(id).addEventListener('input', function () { this.dataset.touched = '1'; }); });
+function untouchLog() { ['d-assignment', 'd-did', 'd-outcome', 'd-apply'].forEach(function (id) { delete $(id).dataset.touched; }); }
+$('logCancel').onclick = function () { S.editLog = false; untouchLog(); showErrors($('logForm'), {}); msg('logMsg'); renderHome(); };
+$('d-date').onchange = function () { S.logDate = this.value; S.editLog = false; untouchLog(); showErrors($('logForm'), {}); msg('logMsg'); renderHome(); };
+function gps() {
+  return new Promise(function (res, rej) {
+    if (!navigator.geolocation) return rej({ code: 0, message: 'browser has no location support' });
+    navigator.geolocation.getCurrentPosition(res, rej, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+  });
+}
+async function networkLocation() {
+  var ctl = new AbortController(), t = setTimeout(function () { ctl.abort(); }, 8000);
+  try {
+    var j = await (await fetch('https://ipapi.co/json/', { signal: ctl.signal })).json();
+    if (j && j.latitude != null) return { lat: j.latitude, lng: j.longitude, place: [j.city, j.region, j.country_name].filter(Boolean).join(', ') };
+  } catch (e) {} finally { clearTimeout(t); }
+  return null;
+}
+async function markAttendance() {
+  busy(true); msg('attMsg');
+  var payload = { device: navigator.userAgent }, reason = '';
+  try {
+    var pos = await gps();
+    payload.source = 'gps'; payload.lat = pos.coords.latitude; payload.lng = pos.coords.longitude; payload.acc = pos.coords.accuracy;
+  } catch (err) {
+    reason = err && err.code === 1 ? 'location permission blocked' : err && err.code === 3 ? 'location timed out' : 'device location off / unavailable';
+    var net = await networkLocation();
+    if (net) { payload.source = 'network'; payload.lat = net.lat; payload.lng = net.lng; payload.place = net.place; }
+    else { payload.source = 'none'; payload.reason = reason; }
+  }
+  busy(false);
+  var r = await run(call('markAttendance', S.token, payload), 'attMsg');
+  if (!r) return;
+  S.state = r.state; renderHome();
+  if (payload.source === 'network') msg('attMsg', 'info', 'Attendance marked with your approximate location (' + reason + '). On your phone, allow location for an exact one.');
+  if (payload.source === 'none') msg('attMsg', 'warn', 'Attendance marked, but your location could not be recorded (' + reason + '). To fix: allow location for this site (lock icon in the address bar → Location → Allow) and turn on location on your device.');
+}
+$('logForm').onsubmit = async function (e) {
+  e.preventDefault(); msg('logMsg');
+  var r = await run(call('submitLog', S.token, { date: S.logDate, assignment: $('d-assignment').value, did: $('d-did').value, outcome: $('d-outcome').value, apply: $('d-apply').value }), 'logMsg');
+  if (!r) return;
+  if (!r.ok) { showErrors(this, r.errors); msg('logMsg', 'warn', 'Make the highlighted answers more specific, then submit again.'); return; }
+  showErrors(this, {}); untouchLog(); S.editLog = false;
+  var savedFor = r.date || S.logDate; if (savedFor !== S.state.today) S.logDate = null;
+  S.state = r.state; renderHome(); msg('logMsg', 'ok', savedFor !== S.state.today ? 'Saved your log for ' + fmt(savedFor) + '. Now you can fill in today\'s log.' : 'Saved. Well done – your mentor will review it.');
+};
+
+/* ---------------- management ---------------- */
+$('aGo').onclick = async function () {
+  var r = await run(call('adminLogin', $('a-pw').value), 'aMsg'); if (!r) return;
+  S.admin = r.token; store('jvg_admin', r.token); $('a-pw').value = ''; adminLoad();
+};
+$('a-pw').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('aGo').onclick(); });
+async function adminLoad() {
+  var r = await run(call('adminOverview', S.admin)); if (!r) { if (!S.admin) show('alogin'); return; }
+  S.ov = r; show('admin'); renderAdmin();
+}
+function pct(a, b) { return b ? Math.round(100 * a / b) : null; }
+function renderAdmin() {
+  var ov = S.ov, act = ov.interns.filter(function (i) { return i.status === 'Approved'; }), pend = ov.interns.filter(function (i) { return i.status === 'Pending'; });
+  var running = act.filter(function (i) { return i.start && i.start <= ov.today && i.end >= ov.today; });
+  $('sheetLink').href = ov.sheetUrl; $('xlsxLink').href = ov.xlsxUrl;
+  var present = running.filter(function (i) { return i.presentToday; }).length, logged = running.filter(function (i) { return i.loggedToday; }).length;
+  var unrev = act.reduce(function (s, i) { return s + i.unreviewed; }, 0);
+  $('tiles').innerHTML = [[running.length, 'interns on internship today'], [present + ' / ' + running.length, 'present today'], [logged + ' / ' + running.length, 'logs submitted today'],
+    [pend.length, 'waiting for approval', pend.length ? 'warn' : ''], [unrev, 'logs not yet reviewed', unrev ? 'warn' : '']]
+    .map(function (t) { return '<div class="stat"' + (t[2] ? ' style="background:var(--warn-soft);border-color:#F1D39B"' : '') + '><b>' + t[0] + '</b><span>' + t[1] + '</span></div>'; }).join('');
+  document.querySelectorAll('#atabs button').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.t === S.tab); b.onclick = function () { S.tab = b.dataset.t; adminLoad(); }; });
+  var box = $('atab');
+  if (S.tab === 'pending') {
+    box.innerHTML = pend.length ? '<div class="stack">' + pend.map(function (i) {
+      return '<div class="card stack" data-id="' + esc(i.id) + '"><div class="row" style="justify-content:space-between"><div><h3>' + esc(i.name) + '</h3><div class="hint">' + esc(i.id) + ' · ' + esc(i.email) + ' · ' + esc(i.mobile) + (i.college ? ' · ' + esc(i.college) : '') + ' · registered ' + fmt(i.registered) + '</div></div><button class="btn ghost sm" data-view="' + esc(i.id) + '">View details</button></div>' +
+        '<div class="row"><div class="f grow"><label>Mentor</label><input class="ap-m" placeholder="Mentor name"></div><div class="f"><label>Start date</label><input type="date" class="ap-s" value="' + ov.today + '"></div>' +
+        '<div class="f"><label>Duration</label><select class="ap-d"><option>30</option><option>45</option><option selected>60</option><option>90</option><option>120</option><option>180</option></select></div>' +
+        '<button class="btn sa ap-ok">Approve</button><button class="btn ghost ap-no">Reject</button></div><div class="ap-msg"></div></div>';
+    }).join('') + '</div>' : '<p class="hint">No registrations are waiting.</p>';
+    box.querySelectorAll('[data-id]').forEach(function (c) {
+      var id = c.dataset.id;
+      c.querySelector('.ap-ok').onclick = async function () { var r = await run(call('adminApprove', S.admin, id, c.querySelector('.ap-m').value, c.querySelector('.ap-s').value, c.querySelector('.ap-d').value), c.querySelector('.ap-msg')); if (r) { S.ov = r; renderAdmin(); } };
+      c.querySelector('.ap-no').onclick = async function () {
+        if (c.dataset.confirm !== '1') { c.dataset.confirm = '1'; msg(c.querySelector('.ap-msg'), 'warn', 'Press Reject again to confirm. The intern will be emailed.'); return; }
+        var r = await run(call('adminSetStatus', S.admin, id, 'Rejected'), c.querySelector('.ap-msg')); if (r) { S.ov = r; renderAdmin(); }
+      };
+    });
+  } else if (S.tab === 'settings') {
+    box.innerHTML = '<div class="card stack narrow" style="margin:0;max-width:520px"><h3>Change management password</h3><div class="grid2"><div class="f"><label>New password</label><input type="password" id="np1"></div><div class="f"><label>Confirm</label><input type="password" id="np2"></div></div><div id="npMsg"></div><div><button class="btn" id="npGo">Save password</button></div>' +
+      (INSTALL_URL ? '<p class="hint">Intern app (share this link):<br><b style="overflow-wrap:anywhere">' + esc(INSTALL_URL) + '</b></p>' : '') + '<p class="hint">Interns sign in at:<br><b style="overflow-wrap:anywhere">' + esc(APP_URL) + '</b><br>Management console: add <b>?admin=1</b> to that link.</p></div>';
+    $('npGo').onclick = async function () { var r = await run(call('adminChangePassword', S.admin, $('np1').value, $('np2').value), 'npMsg'); if (r) msg('npMsg', 'ok', 'Password changed.'); };
+  } else {
+    var list = S.tab === 'active' ? act : ov.interns;
+    box.innerHTML = list.length ? '<div class="tbl-wrap"><table><thead><tr><th>Intern</th><th>Status</th><th>Mentor</th><th>Days left</th><th>Progress</th><th>Today</th><th>Attendance</th><th>Logs</th><th>Avg rating</th><th>Last 7</th><th>Checks</th></tr></thead><tbody>' +
+      list.map(function (i) {
+        var prog = i.duration ? Math.round(100 * Math.min(i.elapsed, i.duration) / i.duration) : 0, ap = pct(i.present, i.elapsed), lp = pct(i.logs, i.elapsed);
+        var tag = function (v) { return v == null ? '–' : '<span class="tag ' + (v >= 90 ? 'ok' : v >= 70 ? 'warn' : 'bad') + '">' + v + '%</span>'; };
+        var trend = i.recentRating == null ? '–' : i.recentRating.toFixed(1) + (i.avgRating != null ? (i.recentRating > i.avgRating + 0.05 ? ' ▲' : i.recentRating < i.avgRating - 0.05 ? ' ▼' : '') : '');
+        return '<tr class="click" data-view="' + esc(i.id) + '"><td><b>' + esc(i.name) + '</b><br><span class="hint">' + esc(i.id) + '</span></td><td><span class="tag ' + (i.status === 'Approved' ? 'ok' : i.status === 'Pending' ? 'warn' : '') + '">' + esc(i.status) + '</span></td><td>' + esc(i.mentor || '–') + '</td>' +
+          '<td><b>' + (i.daysLeft == null ? '–' : i.daysLeft) + '</b></td><td><div class="bar"><i style="width:' + prog + '%"></i></div><span class="hint">day ' + Math.min(i.elapsed, i.duration) + ' / ' + i.duration + '</span></td>' +
+          '<td>' + (i.presentToday ? '<span class="tag ok">Present</span>' : '<span class="tag bad">Absent</span>') + ' ' + (i.loggedToday ? '<span class="tag ok">Log</span>' : '<span class="tag bad">No log</span>') + '</td>' +
+          '<td>' + i.present + ' ' + tag(ap) + '</td><td>' + i.logs + ' ' + tag(lp) + '</td><td>' + (i.avgRating == null ? '–' : i.avgRating.toFixed(1)) + '</td><td>' + trend + '</td>' +
+          '<td>' + (i.noLocation ? '<span class="tag warn">' + i.noLocation + ' day(s) no location</span> ' : '') + (i.phoneVerified ? '' : '<span class="tag warn">Phone</span> ') + (i.bankDone ? '' : '<span class="tag bad">Bank</span> ') + (i.goalsDone ? '' : '<span class="tag bad">Goals</span> ') + (i.unreviewed ? '<span class="tag warn">' + i.unreviewed + ' to review</span>' : '') + '</td></tr>';
+      }).join('') + '</tbody></table></div>' : '<p class="hint">No interns here yet.</p>';
+  }
+  box.querySelectorAll('[data-view]').forEach(function (el) { el.onclick = function () { openIntern(el.dataset.view); }; });
+}
+async function openIntern(id) {
+  var d = await run(call('adminIntern', S.admin, id)); if (!d) return; renderIntern(d);
+}
+function renderIntern(d) {
+  var p = d.profile, pane = $('pane');
+  var ratings = d.logs.slice().reverse().map(function (l) { return Number(l.rating) || 0; });
+  pane.innerHTML = '<div class="row" style="justify-content:space-between;margin-bottom:12px"><div><div class="eyebrow">' + esc(p.InternID) + '</div><h2>' + esc(p.FullName) + '</h2></div><div class="row"><button class="btn sm" id="wd">Word record</button><button class="btn ghost sm" id="cl">Close</button></div></div><div id="dMsg"></div>' +
+    '<div class="stack">' +
+    '<div class="card"><h3 style="margin-bottom:10px">Internship</h3><dl class="kv"><dt>Status</dt><dd>' + esc(p.Status) + '</dd><dt>Mentor</dt><dd>' + esc(p.Mentor || '–') + '</dd><dt>Dates</dt><dd>' + (p.StartDate ? fmt(p.StartDate) + ' – ' + fmt(p.EndDate) + ' (' + p.DurationDays + ' days)' : 'Not set') + '</dd></dl>' +
+      '<div class="row" style="margin-top:12px"><div class="f"><label>Start</label><input type="date" id="e-s" value="' + esc(p.StartDate) + '"></div><div class="f"><label>Duration (days)</label><input type="number" id="e-d" min="1" max="365" value="' + esc(p.DurationDays) + '" style="width:110px"></div><div class="f grow"><label>Mentor</label><input id="e-m" value="' + esc(p.Mentor) + '"></div><button class="btn ghost sm" id="e-save">Save</button></div>' +
+      '<div class="row" style="margin-top:10px"><span>Phone ' + esc(p.Mobile) + ': ' + (p.PhoneVerified === 'Yes' ? '<span class="tag ok">verified</span>' : '<button class="btn sm sa" id="pv">Mark phone verified</button>') + '</span>' +
+      '<select id="st" style="width:auto"><option value="">Change status…</option><option>Approved</option><option>Completed</option><option>Inactive</option></select></div></div>' +
+    '<div class="card"><h3 style="margin-bottom:10px">Personal & family</h3><dl class="kv"><dt>Email</dt><dd>' + esc(p.Email) + ' <span class="tag ok">verified</span></dd><dt>Address</dt><dd>' + esc([p.AddressLine, p.City, p.State, p.PIN].join(', ')) + '</dd><dt>College / course</dt><dd>' + esc([p.College, p.Course].filter(String).join(' – ') || '–') + '</dd>' +
+      '<dt>Father</dt><dd>' + esc(p.FatherName) + ' – ' + esc(p.FatherOccupation) + (p.FatherMobile ? ' · <a href="tel:' + esc(p.FatherMobile) + '">' + esc(p.FatherMobile) + '</a>' : '') + '</dd><dt>Mother</dt><dd>' + esc(p.MotherName) + ' – ' + esc(p.MotherOccupation) + (p.MotherMobile ? ' · <a href="tel:' + esc(p.MotherMobile) + '">' + esc(p.MotherMobile) + '</a>' : '') + '</dd></dl></div>' +
+    '<div class="card"><h3 style="margin-bottom:10px">Bank</h3>' + (p.AccountNumber ? '<dl class="kv"><dt>Holder</dt><dd>' + esc(p.AccountHolder) + '</dd><dt>Account</dt><dd>' + esc(p.AccountNumber) + '</dd><dt>IFSC</dt><dd>' + esc(p.IFSC) + ' · ' + esc(p.BankName) + ' – ' + esc(p.Branch) + '</dd><dt>Check</dt><dd>' + esc(p.BankVerified) + '</dd></dl>' : '<p class="hint">Not added yet.</p>') + '</div>' +
+    '<div class="card"><h3 style="margin-bottom:10px">Goals</h3><dl class="kv"><dt>Interests</dt><dd>' + esc(p.Interests || '–') + '<br><span class="hint">' + esc(p.InterestDetail || '') + '</span></dd><dt>1 year</dt><dd>' + esc(p.Goal1 || '–') + '</dd><dt>3 years</dt><dd>' + esc(p.Goal3 || '–') + '</dd><dt>5 years</dt><dd>' + esc(p.Goal5 || '–') + '</dd></dl></div>' +
+    '<div class="card stack"><h3>Learning progress – mentor ratings by day</h3>' + (ratings.length ? '<div class="spark">' + ratings.map(function (v) { return '<i title="' + v + '/5" style="height:' + (v ? v * 20 : 4) + '%;' + (v ? '' : 'background:#D7DCE8') + '"></i>'; }).join('') + '</div><div class="hint">Oldest → newest. Grey = not yet reviewed.</div>' : '<p class="hint">No logs yet.</p>') + '</div>' +
+    '<div class="card stack"><h3>Daily logs (' + d.logs.length + ')</h3>' + (d.logs.map(function (l) {
+      return '<div class="h" style="border:1px solid var(--line);border-radius:10px;padding:12px" data-log="' + esc(l.logId) + '"><div class="row" style="justify-content:space-between"><b>' + fmt(l.date) + (l.late ? ' <span class="tag warn">Filled late, on ' + fmt(l.late) + '</span>' : '') + '</b>' + stars(l.rating) + '</div>' +
+        '<dl class="kv" style="margin-top:8px"><dt>Assignment</dt><dd>' + esc(l.assignment) + '</dd><dt>What they did</dt><dd>' + esc(l.did) + '</dd><dt>Learning outcome</dt><dd>' + esc(l.outcome) + '</dd><dt>How they will apply it</dt><dd>' + esc(l.apply) + '</dd></dl>' +
+        '<div class="row" style="margin-top:10px"><select class="rv-r" style="width:auto"><option value="">Rate…</option>' + [5, 4, 3, 2, 1].map(function (n) { return '<option' + (Number(l.rating) === n ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select><input class="rv-c grow" placeholder="Comment for the intern" value="' + esc(l.comment) + '" style="flex:1 1 220px"><button class="btn sm rv-go">Save review</button></div></div>';
+    }).join('') || '<p class="hint">No logs yet.</p>') + '</div>' +
+    '<div class="card stack"><h3>Attendance (' + d.attendance.length + ' days)</h3>' + (d.attendance.length ? '<div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Time</th><th>Location</th><th>Map</th></tr></thead><tbody>' + d.attendance.map(function (a) {
+      return '<tr><td>' + fmt(a.date) + '</td><td>' + esc(a.time) + '</td><td style="white-space:normal">' + esc(a.place) + ' <span class="hint">±' + esc(a.acc) + ' m</span></td><td><a href="' + esc(a.map) + '" target="_blank" rel="noopener">Open map</a></td></tr>'; }).join('') + '</tbody></table></div>' : '<p class="hint">No attendance yet.</p>') + '</div>' +
+    '</div>';
+  $('drawer').hidden = false;
+  $('cl').onclick = function () { $('drawer').hidden = true; adminLoad(); };
+  $('wd').onclick = async function () { var r = await run(call('adminWordDoc', S.admin, p.InternID), 'dMsg'); if (r) $('dMsg').innerHTML = '<div class="msg ok">Record updated. <a href="' + esc(r.wordUrl) + '" target="_blank" rel="noopener">Download as Word (.docx)</a> · <a href="' + esc(r.docUrl) + '" target="_blank" rel="noopener">Open in Google Docs</a></div>'; };
+  var pv = $('pv'); if (pv) pv.onclick = async function () { var r = await run(call('adminUpdateIntern', S.admin, p.InternID, { PhoneVerified: 'Yes' }), 'dMsg'); if (r) renderIntern(r); };
+  $('e-save').onclick = async function () { var r = await run(call('adminUpdateIntern', S.admin, p.InternID, { StartDate: $('e-s').value, DurationDays: $('e-d').value, Mentor: $('e-m').value }), 'dMsg'); if (r) { renderIntern(r); msg('dMsg', 'ok', 'Saved.'); } };
+  $('st').onchange = async function () { if (!this.value) return; var r = await run(call('adminSetStatus', S.admin, p.InternID, this.value), 'dMsg'); if (r) { S.ov = r; openIntern(p.InternID); } };
+  pane.querySelectorAll('[data-log]').forEach(function (b) {
+    b.querySelector('.rv-go').onclick = async function () { var r = await run(call('adminReview', S.admin, b.dataset.log, b.querySelector('.rv-r').value, b.querySelector('.rv-c').value), 'dMsg'); if (r) { renderIntern(r); msg('dMsg', 'ok', 'Review saved.'); } };
+  });
+}
+$('refresh').onclick = function () { adminLoad(); };
+$('drawer').addEventListener('click', function (e) { if (e.target === this) { this.hidden = true; adminLoad(); } });
+
+/* ---------------- boot ---------------- */
+(async function () {
+  try { S.cfg = await call('getPublicConfig'); } catch (e) { S.cfg = { states: [] }; }
+  $('r-state').innerHTML = '<option value="">Select state</option>' + (S.cfg.states || []).map(function (s) { return '<option' + (s === 'Telangana' ? '' : '') + '>' + esc(s) + '</option>'; }).join('');
+  $('ver').textContent = 'Portal ' + (S.cfg.version || 'v4 (old)');
+  renderChips(); wireCoach($('goalForm')); wireCoach($('logForm'));
+  if (INSTALL_URL && !IN_APP) {
+    $('appLink').href = INSTALL_URL; $('appLink').hidden = false; $('appSep').hidden = false; $('gaGo').href = INSTALL_URL;
+    var later = 0; try { later = Number(localStorage.getItem('jvg_app_later') || 0); } catch (e) {}
+    if (MODE !== 'admin' && Date.now() > later) $('getApp').hidden = false;
+    $('gaNo').onclick = function () { $('getApp').hidden = true; try { localStorage.setItem('jvg_app_later', String(Date.now() + 3 * 86400000)); } catch (e) {} };
+  }
+  if (MODE === 'admin') {
+    S.admin = load('jvg_admin'); if (S.admin) { await adminLoad(); if (S.ov) return; }
+    show('alogin'); return;
+  }
+  var tok = load('jvg_tok');
+  if (tok) { try { S.state = await call('getState', tok); S.token = tok; route(); return; } catch (e) { store('jvg_tok', null); } }
+  show('welcome');
+})();
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
   "name": "JVG LaunchPad – Internship Portal",
   "short_name": "JVG LaunchPad",
   "description": "Your JVG internship in one app: mark attendance, write your daily learning log, and see your mentor's feedback.",
-  "start_url": "./?source=app",
+  "start_url": "./portal.html?source=app",
   "scope": "./",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
